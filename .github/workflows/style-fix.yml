@@ -71,7 +71,7 @@ jobs:
         id: commit
         if: github.event_name != 'push'
         run: |
-          git add -- .ruby-version Gemfile.lock .github/workflows bin/strap.sh script tests
+          git add -- .ruby-version Brewfile Gemfile Gemfile.lock .github/workflows bin/strap.sh script tests
           if git diff --cached --quiet; then
             echo 'No style fixes needed.'
             exit 0
