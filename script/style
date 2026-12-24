@@ -94,6 +94,8 @@ sudo_askpass_style
 
 ruby_version_style Gemfile.lock
 
+brew style ${STYLE_FIX:+--fix} Brewfile Gemfile
+
 shell_style bin/strap.sh script/* tests/*.sh
 
 github_actions_style
