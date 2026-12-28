@@ -9,6 +9,7 @@ exclude:
   - Gemfile*
   - LICENSE.txt
   - README.md
+  - bin/jekyll
   - bin/dev
   - bin/setup
   - config

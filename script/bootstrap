@@ -1,14 +1,28 @@
 #!/bin/bash
-set -euo pipefail
+# Synced from MikeMcQuaid/.github. Edit the shared script there.
 
-cd "$(dirname "$0")/.."
-
-if [[ ${HOMEBREW_INSIDE_BUNDLE:-} != "1" ]] && command -v brew &>/dev/null; then
+bundle_bootstrap() {
   export HOMEBREW_NO_AUTO_UPDATE=1
-  eval "$(brew bundle --check --install env)"
-fi
+  if [[ ${HOMEBREW_INSIDE_BUNDLE:-} != "1" && -f Brewfile ]] && command -v brew &>/dev/null; then
+    eval "$(brew bundle --check --install env)"
+  fi
 
-# Share installed gems between worktrees belonging to the same repository.
-bundle config set --local path "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/vendor/bundle"
-bundle config set --local clean false
-bundle check || bundle install
+  # Share installed gems between worktrees belonging to the same repository.
+  local shared_bundle_path
+  shared_bundle_path="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/vendor/bundle"
+  export BUNDLE_AUTO_INSTALL=1
+  export BUNDLE_CLEAN=false
+  export BUNDLE_PATH="${shared_bundle_path}"
+}
+
+if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
+  set -euo pipefail
+  cd "$(dirname "$0")/.."
+  bundle_bootstrap
+  # Standalone build and server scripts run Bundler in a separate shell.
+  if [[ -f script/build || -f script/server ]]; then
+    bundle config set --local path "$BUNDLE_PATH"
+    bundle config set --local clean "$BUNDLE_CLEAN"
+  fi
+  bundle check || bundle install
+fi

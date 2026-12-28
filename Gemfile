@@ -2,7 +2,7 @@
 
 source "https://rubygems.org"
 
-ruby file: ".ruby-version"
+ruby "~> 4.0.10" # Synced from MikeMcQuaid/.github
 
 gem "jekyll"
 gem "webrick"

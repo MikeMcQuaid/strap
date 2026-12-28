@@ -1,0 +1,10 @@
+#!/bin/bash
+# Synced from MikeMcQuaid/.github. Edit the shared script there.
+
+set -euo pipefail
+
+source "$(dirname "${BASH_SOURCE[0]}")/../script/bootstrap"
+bundle_bootstrap
+
+export JEKYLL_ENV="${JEKYLL_ENV:-development}"
+bundle exec jekyll "$@"
