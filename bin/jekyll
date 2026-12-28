@@ -3,7 +3,8 @@
 
 set -euo pipefail
 
-source "$(dirname "${BASH_SOURCE[0]}")/../script/bootstrap"
+cd "$(dirname "$0")/.."
+source script/bootstrap
 bundle_bootstrap
 
 export JEKYLL_ENV="${JEKYLL_ENV:-development}"
