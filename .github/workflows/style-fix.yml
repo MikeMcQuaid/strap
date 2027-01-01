@@ -39,14 +39,14 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Homebrew
-        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           core: false
           cask: false
 
       - name: Configure Git user
         if: github.event_name != 'push'
-        uses: Homebrew/actions/git-user-config@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
+        uses: Homebrew/actions/git-user-config@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           username: github-actions[bot]
 
@@ -85,7 +85,7 @@ jobs:
 
       - name: Push fixes
         if: github.event_name != 'push' && steps.commit.outputs.committed == 'true'
-        uses: Homebrew/actions/git-try-push@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
+        uses: Homebrew/actions/git-try-push@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: ${{ env.STRAP_FIX_BRANCH }}
@@ -95,7 +95,7 @@ jobs:
       - name: Open a pull request
         if: github.event_name != 'push' && steps.commit.outputs.committed == 'true'
         # TODO: Pin a released Homebrew/actions commit and add its version tag.
-        uses: Homebrew/actions/get-or-create-pull-request@0b16b605ebbe8881267b416ec353d8c56db035f2
+        uses: Homebrew/actions/get-or-create-pull-request@adc387859055a3361ce97cd8b835d79563269a3f
         with:
           head: ${{ env.STRAP_FIX_BRANCH }}
           base: main
